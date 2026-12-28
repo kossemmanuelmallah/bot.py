@@ -19,7 +19,7 @@ logging.basicConfig(level=logging.INFO)
 
 users = {}
 
-# ================= START =================
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     keyboard = [
         [KeyboardButton("📞 Contact", request_contact=True)],
@@ -33,7 +33,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         reply_markup=reply_markup
     )
 
-# ================= MESSAGES =================
+
 async def messages(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user = update.effective_user
     text = update.message.text.lower()
@@ -60,7 +60,7 @@ async def messages(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         return
 
-# ================= CONTACT =================
+
 async def contact_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user = update.effective_user
     contact = update.message.contact.phone_number
@@ -71,7 +71,7 @@ async def contact_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "✅ Merci. Notre équipe vous contactera rapidement."
     )
 
-# ================= LOCALISATION =================
+
 async def location_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user = update.effective_user
     loc = update.message.location
@@ -82,7 +82,7 @@ async def location_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "📍 Merci. Notre équipe vous contactera rapidement."
     )
 
-# ================= MAIN =================
+
 def main():
     init_db()
 
